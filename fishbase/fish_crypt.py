@@ -54,11 +54,7 @@ class FishMD5(object):
         :return:
             * result: (string) 32 位小写 MD5 值
         """
-        m = hashlib.md5()
-        s = s.encode('utf-8') + salt.encode('utf-8') if salt is not None else s.encode('utf-8')
-        m.update(s)
-        result = m.hexdigest()
-        return result
+        pass
     
     @staticmethod
     def file(filename):
@@ -70,11 +66,7 @@ class FishMD5(object):
         :return:
             * result: (string) 32位小写 MD5 值
         """
-        m = hashlib.md5()
-        with open(filename, 'rb') as f:
-            m.update(f.read())
-            result = m.hexdigest()
-            return result
+        pass
     
     @staticmethod
     def big_file(filename):
@@ -86,14 +78,7 @@ class FishMD5(object):
         :return:
             * result: (string) 32位小写 MD5 值
         """
-        
-        md5 = hashlib.md5()
-        with open(filename, 'rb') as f:
-            for chunk in iter(lambda: f.read(8192), b''):
-                md5.update(chunk)
-        
-        result = md5.hexdigest()
-        return result
+        pass
     
     @staticmethod
     def hmac_md5(s, salt):
@@ -106,9 +91,7 @@ class FishMD5(object):
         :return:
             * result: (string) 32位小写 MD5 值
         """
-        hmac_md5 = hmac.new(salt.encode('utf-8'), s.encode('utf-8'),
-                            digestmod=hashlib.md5).hexdigest()
-        return hmac_md5
+        pass
 
 
 # v1.0.14 edit by Hu Jun, #59
@@ -146,7 +129,7 @@ class FishBase64(object):
         :return:
             * (bytes) base64 编码结果
         """
-        return base64.b64encode(s.encode('utf-8'))
+        pass
     
     @staticmethod
     def file(filename):
@@ -158,8 +141,7 @@ class FishBase64(object):
         :return:
             * (bytes) base64 编码结果
         """
-        with open(filename, 'rb') as f:
-            return base64.b64encode(f.read())
+        pass
     
     @staticmethod
     def decode(s):
@@ -171,7 +153,7 @@ class FishBase64(object):
         :return:
             * (bytes) base64 解码结果
         """
-        return base64.b64decode(s)
+        pass
 
 
 # v1.1.3 edit by Hu Jun, #100
@@ -211,10 +193,7 @@ class FishSha256(object):
         :return:
             * hashed_str: sha256 算法哈希值
         """
-        hashed_str = hmac.new(secret.encode('utf-8'),
-                              message.encode('utf-8'),
-                              digestmod=hashlib.sha256).hexdigest()
-        return hashed_str
+        pass
 
     @staticmethod
     def hashlib_sha256(message):
@@ -226,7 +205,4 @@ class FishSha256(object):
         :return:
             * hashed_str: sha256 算法哈希值
         """
-        hashlib_sha256 = hashlib.sha256()
-        hashlib_sha256.update(message.encode('utf-8'))
-        hashed_str = hashlib_sha256.hexdigest()
-        return hashed_str
+        pass

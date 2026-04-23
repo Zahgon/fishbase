@@ -39,27 +39,7 @@ def get_date_range(dates, separator='-'):
         ---
 
     """
-    if isinstance(dates, str) and dates.isdigit():
-        y = dates[:4]
-        m = dates[4:]
-        if (len(y) != 4) or (not 1 <= int(m) <= 12):
-            raise (ValueError("date must be a date string like '201806', but get {}".format(dates)))
-    elif hasattr(dates, 'year') and hasattr(dates, 'month'):
-        y = str(dates.year)
-        m = str(dates.month)
-    else:
-        raise (TypeError("date except a years string like '201806' or a object has 'year' "
-                         "and 'month' attribute, but get a {}".format(type(dates))))
-    
-    # set month to length 2 if month less than 10
-    m = '0'+m if len(m) != 2 else m
-    
-    mr = calendar.monthrange(int(y), int(m))
-    
-    first_day = separator.join([y, m, '1'])
-    last_day = separator.join([y, m, str(mr[1])])
-
-    return first_day, last_day
+    pass
 
 
 # v1.0.14 edit by Hu Jun #37
@@ -88,25 +68,7 @@ def get_years(months=0, refer=None):
         ---
 
     """
-    if refer is None:
-        refer = datetime.now()
-    # 计算当前总月份数
-    try:
-        months_count = refer.year * 12 + refer.month
-    except Exception:
-        raise TypeError('refer except {}, got an {}'.format(type(datetime.now()), type(refer)))
-    
-    # 计算结果总月分数
-    months_count += months
-    
-    y, m = divmod(months_count, 12)
-    
-    # 将m的值转换为1-12
-    if m == 0:
-        y -= 1
-        m = 12
-    
-    return ''.join(['%04d' % y, '%02d' % m])
+    pass
 
 
 # v1.0.16 edit by Hu Jun #87
@@ -157,15 +119,7 @@ class RandomTime(object):
             ---
 
        """
-        now = datetime.now()
-        begin_this_month = now.replace(
-            day=1, hour=0, minute=0, second=0, microsecond=0)
-        this_month_days = calendar.monthrange(now.year, now.month)
-        random_seconds = random.randint(0, this_month_days[1]*A_DAY_SECONDS)
-
-        random_date = begin_this_month + timedelta(seconds=random_seconds)
-
-        return random_date
+        pass
 
     @staticmethod
     def get_random_datetime_this_year():
@@ -187,13 +141,7 @@ class RandomTime(object):
             2018-02-08 17:16:09
             ---
        """
-        now = datetime.now()
-        this_year_start = now.replace(
-            month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
-        this_year_days = sum(calendar.mdays)
-        random_seconds = random.randint(0, this_year_days*A_DAY_SECONDS)
-
-        return this_year_start + timedelta(seconds=random_seconds)
+        pass
 
     @staticmethod
     def get_random_date_by_year(year):
@@ -218,18 +166,7 @@ class RandomTime(object):
             20100505
             ---
         """
-        if isinstance(year, int) and len(str(year)) != 4:
-            raise ValueError("year should be int year like 2018, but we got {}, {}".
-                             format(year, type(year)))
-        if isinstance(year, str) and len(year) != 4:
-            raise ValueError("year should be string year like '2018', but we got {}, {}".
-                             format(year, type(year)))
-        if isinstance(year, int):
-            year = str(year)
-
-        date_str = RandomTime.get_random_date_by_range(year + "-01-01", year + "-12-31", "%Y-%m-%d")
-
-        return date_str
+        pass
 
     @staticmethod
     def get_random_date_by_range(begin_date, end_date, date_format="%Y-%m-%d"):
@@ -257,12 +194,7 @@ class RandomTime(object):
             20100124
             ---
         """
-
-        d0 = datetime.strptime(begin_date, date_format)
-        d1 = datetime.strptime(end_date, date_format)
-        random_date = d0 + (d1-d0)*random.random()
-
-        return datetime.strftime(random_date, "%Y%m%d")
+        pass
 
 
 # v1.1.0 edit by Hu Jun #90
@@ -292,27 +224,7 @@ def get_time_interval(start_time, end_time):
         ---
 
     """
-    if not isinstance(start_time, int) or not isinstance(end_time, int):
-        raise TypeError('start_time and end_time should be int, bu we got {0} and {1}'.
-                        format(type(start_time), type(end_time)))
-        
-    # 计算天数
-    time_diff = abs(end_time - start_time)
-    days = (time_diff // (60*60*24))
-
-    # 计算小时数
-    remain = time_diff % (60*60*24)
-    hours = (remain // (60*60))
-
-    # 计算分钟数
-    remain = remain % (60*60)
-    minutes = (remain // 60)
-
-    # 计算秒数
-    seconds = remain % 60
-    interval_dict = {"days": days, "hours": hours, "minutes": minutes, "seconds": seconds}
-
-    return interval_dict
+    pass
 
 
 # v1.1.0 edit by Hu Jun #93
@@ -344,11 +256,7 @@ def transform_unix_to_datetime(timestamp):
         ---
 
     """
-    if not isinstance(timestamp, float) and not isinstance(timestamp, int):
-        raise TypeError('timestamp should be a float or int, but we got {}'.format(type(timestamp)))
-
-    date_type = datetime.fromtimestamp(timestamp)
-    return date_type
+    pass
 
 
 # v1.1.1 edit by Hu Jun #101
@@ -376,13 +284,7 @@ def transform_datetime_to_unix(dtime=None):
         ---
 
     """
-    if not dtime:
-        dtime = datetime.now()
-
-    if not isinstance(dtime, datetime):
-        raise TypeError('dtime should be datetime, but we got {}'.format(type(dtime)))
-
-    return time.mktime(dtime.timetuple())
+    pass
 
 
 # v1.1.3 edit by Hu Jun #116
@@ -420,13 +322,7 @@ class FishDateTimeFormat(object):
         :return:
             * date_time_str: (string) 日期字符串
         """
-        if not date_time:
-            datetime_now = datetime.now()
-        else:
-            datetime_now = date_time
-        if not time_format:
-            time_format = '%Y/%m/%d %H:%M:%S'
-        return datetime.strftime(datetime_now, time_format)
+        pass
 
     @staticmethod
     def strptime(time_str, time_format):
@@ -439,8 +335,4 @@ class FishDateTimeFormat(object):
         :return:
             * datetime_obj: (obj) datetime 对象
         """
-        try:
-            datetime_obj = datetime.strptime(time_str, time_format)
-            return datetime_obj
-        except ValueError as ex:
-            raise ValueError(ex)
+        pass

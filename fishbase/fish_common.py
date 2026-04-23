@@ -41,10 +41,7 @@ charNum = 10022
 
 # v1.1.6 edit by Hu Jun
 def show_deprecation_warn(old_fun, suggest_fun):
-    warnings.simplefilter('always')
-    warnings.warn('{} is deprecated, and in 2.x it will stop working. '
-                  'Use {} instead.'.format(old_fun, suggest_fun),
-                  DeprecationWarning, stacklevel=2)
+    pass
 
 
 # 2018.5.26 v1.0.13 edit by David Yi，#19038
@@ -94,13 +91,7 @@ def get_uuid(kind):
         ---
 
     """
-    
-    if kind == udTime:
-        return str(uuid.uuid1())
-    elif kind == udRandom:
-        return str(uuid.uuid4())
-    else:
-        return str(uuid.uuid4())
+    pass
 
 
 # 2018.5.26 v1.0.13 edit by David Yi，#19038
@@ -144,18 +135,7 @@ def has_space_element(source):
         ---
 
     """
-    if isinstance(source, dict):
-        check_list = list(source.values())
-    elif isinstance(source, list) or isinstance(source, tuple):
-        check_list = list(source)
-    else:
-        raise TypeError('source except list, tuple or dict, but got {}'.format(type(source)))
-    for i in check_list:
-        if i == 0:
-            continue
-        if not (i and str(i).strip()):
-            return True
-    return False
+    pass
 
 
 # 功能：监测list或者元组是否含有特殊字符
@@ -163,9 +143,7 @@ def has_space_element(source):
 # 输出：True：不包含特殊字符；False：包含特殊字符
 # 2017.3.30 create by Leo #11001
 def if_any_elements_is_special(source):
-    if not re.match('^[a-zA-Z0-9_,-.|]+$', "".join(source)):
-        return False
-    return True
+    pass
 
 
 # 功能：监测list或者元组是否只包含数字
@@ -173,10 +151,7 @@ def if_any_elements_is_special(source):
 # 输出：True：只包含数字；False：不只包含数字
 # 2017.3.30 create by Leo #11003
 def if_any_elements_is_number(source):
-    for i in source:
-        if not i.isdigit():
-            return False
-    return True
+    pass
 
 
 # 功能：检查 list 或者元素是否只包含英文
@@ -185,12 +160,7 @@ def if_any_elements_is_number(source):
 # 2017.3.30 create by Leo #11004
 # 2020.3.28 edit by David Yi, #263
 def is_alpha(source):
-    for i in source:
-        
-        if not i.isalpha():
-            return False
-    
-    return True
+    pass
 
 
 # 2018.5.15 v1.0.11 original by Lu Jie, edit by David Yi, #19029
@@ -220,14 +190,7 @@ def if_json_contain(left_json, right_json, op='strict'):
         ---
 
     """
-    
-    key_list = left_json.keys()
-    
-    if op == 'strict':
-        for key in key_list:
-            if not right_json.get(key) == left_json.get(key):
-                return False
-        return True
+    pass
 
 
 # 2018.3.8 edit by Xiang qinqin
@@ -257,15 +220,7 @@ def join_url_params(dic):
         ---
 
     """
-    
-    od = OrderedDict(sorted(dic.items()))
-    
-    url = '?'
-    temp_str = urlencode(od)
-    
-    url = url + temp_str
-    
-    return url
+    pass
 
 
 # v1.0.13 edit by Hu Jun, edit by David Yi，#19043
@@ -302,12 +257,7 @@ def sorted_list_from_dict(p_dict, order=odASC):
         ---
 
     """
-    o_list = sorted(value for (key, value) in p_dict.items())
-    
-    if order == odASC:
-        return o_list
-    elif order == odDES:
-        return o_list[::-1]
+    pass
 
 
 # v1.0.13 edit by David Yi, edit by Hu Jun，#36
@@ -355,20 +305,7 @@ def has_special_char(p_str, check_style=charChinese):
         ---
 
     """
-    if check_style == charChinese:
-        check_pattern = re.compile(u'[\u4e00-\u9fa5]+')
-    elif check_style == charNum:
-        check_pattern = re.compile(u'[0-9]+')
-    else:
-        return False
-    
-    try:
-        if check_pattern.search(p_str):
-            return True
-        else:
-            return False
-    except TypeError as ex:
-        raise TypeError(str(ex))
+    pass
 
 
 # v1.0.15 edit by Hu Jun, #77 #63
@@ -407,12 +344,7 @@ def get_distinct_elements(items, key=None):
         ---
 
     """
-    seen = set()
-    for item in items:
-        val = item if key is None else key(item)
-        if val not in seen:
-            yield item
-            seen.add(val)
+    pass
 
 
 # v1.0.15 edit by Hu Jun, #79
@@ -441,10 +373,7 @@ def get_query_param_from_url(url):
         ---
 
     """
-    url_obj = urlsplit(url)
-    query_dict = parse_qs(url_obj.query)
-    
-    return OrderedDict(query_dict)
+    pass
 
 
 # v1.1.0 edit by Hu Jun, #74
@@ -481,20 +410,7 @@ def get_paging_data(data_list, page_number=1, page_size=10):
         ---
 
     """
-    if not isinstance(data_list, list):
-        raise TypeError('data_list should be a list, but we got {}'.format(type(data_list)))
-    
-    if not isinstance(page_number, int) or not isinstance(page_size, int):
-        raise TypeError('group_number and group_size should be int, but we got group_number: {0}, '
-                        'group_size: {1}'.format(type(page_number), type(page_size)))
-    if page_number < 0 or page_size < 0:
-        raise ValueError('group_number and group_size should be positive int, but we got '
-                         'group_number: {0}, group_size: {1}'.format(page_number, page_size))
-    
-    start = (page_number - 1) * page_size
-    end = page_number * page_size
-    
-    return data_list[start:end]
+    pass
 
 
 # v1.1.0 edit by Hu Jun, #89
@@ -527,16 +443,7 @@ def get_sub_dict(data_dict, key_list, default_value='default_value'):
         ---
 
     """
-    if not isinstance(data_dict, dict):
-        raise TypeError('data_dict should be dict, but we got {}'.format(type(data_dict)))
-    
-    if not isinstance(key_list, list):
-        raise TypeError('key_list should be list, but we got {}'.format(type(key_list)))
-    
-    sub_dict = dict()
-    for item in key_list:
-        sub_dict.update({item: data_dict.get(item, default_value)})
-    return sub_dict
+    pass
 
 
 # v1.1.1 edit by Hu Jun, #114
@@ -565,15 +472,7 @@ def camelcase_to_underline(param_dict):
         ---
 
     """
-    temp_dict = copy.deepcopy(param_dict)
-    
-    # 正则
-    hump_to_underline = re.compile(r'([a-z]|\d)([A-Z])')
-    for key in list(param_dict.keys()):
-        # 将驼峰值替换为下划线
-        underline_sub = re.sub(hump_to_underline, r'\1_\2', key).lower()
-        temp_dict[underline_sub] = temp_dict.pop(key)
-    return temp_dict
+    pass
 
 
 # v1.1.2 edit by Hu Jun, #80
@@ -608,11 +507,7 @@ def find_same_between_dicts(dict1, dict2):
         ---
 
     """
-    Same_info = namedtuple('Same_info', ['item', 'key', 'value'])
-    same_info = Same_info(set(dict1.items()) & set(dict2.items()),
-                          set(dict1.keys()) & set(dict2.keys()),
-                          set(dict1.values()) & set(dict2.values()))
-    return same_info
+    pass
 
 
 # v1.1.3 edit by Hu Jun, #94
@@ -655,20 +550,7 @@ def yaml_conf_as_dict(file_path, encoding=None):
         ---
 
     """
-    if not pathlib.Path(file_path).is_file():
-        return False, {}, 'File not exist'
-    
-    try:
-        if sys.version > '3':
-            with open(file_path, 'r', encoding=encoding) as f:
-                d = OrderedDict(yaml.safe_load(f.read()))
-                return True, d, 'Success'
-        else:
-            with open(file_path, 'r') as f:
-                d = OrderedDict(yaml.safe_load(f.read()))
-                return True, d, 'Success'
-    except Exception:
-        return False, {}, 'Unknown error'
+    pass
 
 
 # 2019.06.11 edit by Hu Jun, #235
@@ -714,61 +596,7 @@ class RMBConversion(object):
         :return:
            * chinese_amount: (string) 中文大写数字金额
         """
-        try:
-            float(arabic_amount)
-            arabic_amount = str(arabic_amount)
-        except ValueError as _:
-            raise ValueError('error arabic_amount : {}'.format(arabic_amount))
-        if len(arabic_amount) > RMBConversion.arab_number_max_len:
-            raise ValueError('len of arabic_amount should less than {}'.
-                             format(RMBConversion.arab_number_max_len))
-        if '.' not in arabic_amount:
-            arabic_amount += '.'
-        integer, decimals = arabic_amount.split('.')
-
-        if len(decimals) > 2:
-            raise ValueError('decimals error')
-
-        reverse_integer_str = ''
-        # 按照长度为 4 进行划分
-        divide_part = split_str_by_length(integer[::-1], 4)
-        for index, unit_part in enumerate(divide_part):
-            temp_part, temp_unit = '', ''
-            if unit_part == '0000':
-                continue
-            # 添加 万、亿单位
-            if index > 0:
-                temp_unit = RMBConversion.unit_list[index - 1]
-                temp_part += temp_unit
-            for unit_index, an_char in enumerate(unit_part):
-                if an_char != '0':
-                    temp_part += RMBConversion.unit_dict.get(str(unit_index % 4), '')
-                temp_part += RMBConversion.an_2_cn_dict.get(an_char)
-    
-            while temp_part.find('零零') > 0:
-                temp_part = temp_part.replace('零零', '零')
-            # 替换掉万、亿、亿万后面的零
-            if temp_unit and temp_unit + '零' in temp_part:
-                temp_part = temp_part.replace(temp_unit + '零', temp_unit)
-            reverse_integer_str += temp_part
-
-        while reverse_integer_str[0] == '零':
-            reverse_integer_str = reverse_integer_str[1:]
-
-        chinese_amount = reverse_integer_str[::-1]
-        # 整数最后部分加 圆
-        chinese_amount += '圆'
-
-        if len(decimals) == 0 or decimals in ['0', '00']:
-            chinese_amount += '整'
-        else:
-            chinese_amount += RMBConversion.an_2_cn_dict.get(decimals[0])
-            if decimals[0] != '0':
-                chinese_amount += '角'
-            if len(decimals) > 1 and decimals[1] != '0':
-                chinese_amount += RMBConversion.an_2_cn_dict.get(decimals[1])
-                chinese_amount += '分'
-        return chinese_amount
+        pass
     
     @staticmethod
     def cn2an(chinese_amount):
@@ -780,86 +608,7 @@ class RMBConversion(object):
         :return:
            * arabic_amount: (string) 阿拉伯数字金额
         """
-        cn_unit = {
-            '拾': 10,
-            '佰': 100,
-            '仟': 1000,
-            '万': 10000,
-            '亿': 100000000
-        }
-        # 先处理小数部分
-        # 有三种情况：x 分，零 x 分，x 角 y 分，x 角
-        if chinese_amount.endswith('分'):
-            if '角' in chinese_amount:
-                dime_index = chinese_amount.index('角')
-                integer_amount = chinese_amount[:dime_index - 1]
-                float_str = chinese_amount[dime_index - 1:]
-                float_str = float_str.replace('角', '').replace('分', '')
-            else:
-                if chinese_amount[-3] == '零':
-                    integer_amount = chinese_amount[:-3]
-                    float_str = chinese_amount[-3:]
-                    float_str = float_str.replace('分', '')
-                else:
-                    # 需要补全零  壹仟陆佰圆陆分 ==> 壹仟陆佰圆零陆分
-                    integer_amount = chinese_amount[:-2]
-                    float_str = chinese_amount[-2:]
-                    float_str = '零' + float_str
-                    float_str = float_str.replace('分', '')
-        elif chinese_amount.endswith('角'):
-            integer_amount = chinese_amount[:-2]
-            float_str = chinese_amount[-2:]
-            float_str = float_str.replace('角', '')
-            float_str += '零'
-        else:
-            integer_amount = chinese_amount
-            float_str = ''
-
-        float_res = '.'
-        for float_char in float_str:
-            try:
-                float_res += RMBConversion.cn_2_an_dict[float_char]
-            except KeyError as _:
-                raise ValueError('error chinese_amount {}'.format(chinese_amount))
-
-        while len(float_res) != 3:
-            float_res += '0'
-
-        float_amount = float(float_res)
-        integer_amount = integer_amount.replace('圆', '')
-        integer_amount = integer_amount.replace('整', '')
-
-        # 处理整数部分
-        unit = 0  # current
-        an_list = []  # digest
-        for cn_char in reversed(integer_amount):
-            if cn_char in cn_unit:
-                unit = cn_unit.get(cn_char)
-                # 万 和 亿需要单独处理
-                if unit in [10000, 100000000]:
-                    an_list.append(unit)
-                    unit = 1
-            else:
-                try:
-                    an_num = int(RMBConversion.cn_2_an_dict[cn_char])
-                except KeyError as _:
-                    raise ValueError('error chinese_amount {}'.format(chinese_amount))
-                if unit:
-                    an_num *= unit
-                    unit = 0
-                an_list.append(an_num)
-
-        # 将数组组装成数字
-        arabic_amount, tmp = 0, 0
-        for an_item in reversed(an_list):
-            if an_item in [10000, 100000000]:
-                arabic_amount += tmp * an_item
-                tmp = 0
-            else:
-                tmp += an_item
-        arabic_amount += tmp
-        arabic_amount += float_amount
-        return arabic_amount
+        pass
 
 
 # 2019.06.17 edit by Hu Jun, #239
@@ -889,13 +638,7 @@ def split_str_by_length(text, length):
         ---
 
     """
-    if not isinstance(length, int):
-        raise ValueError('{} must be int'.format(length))
-
-    str_list = re.findall('.{' + str(length) + '}', text)
-    str_list.append(text[(len(str_list) * length):])
-    str_list = [item for item in str_list if item]
-    return str_list
+    pass
 
 # r2c1 v1.0.1 #12089
 # 2016.4.3 edit class and function name

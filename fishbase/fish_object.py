@@ -99,15 +99,7 @@ def serialize_instance(obj):
         ---
 
     """
-    obj_dict = {'__classname__': type(obj).__name__}
-    obj_dict.update(obj.__dict__)
-    for key, value in obj_dict.items():
-        if not isinstance(value, commonDataType):
-            sub_dict = serialize_instance(value)
-            obj_dict.update({key: sub_dict})
-        else:
-            continue
-    return obj_dict
+    pass
 
 
 # 2019.03.28 v1.1.8 edit by Hu Jun, edit from Jia Chunying，#215
@@ -188,9 +180,4 @@ def sort_objs_by_attr(objs, key, reverse=False):
         ---
 
     """
-    if len(objs) == 0:
-        return []
-    if not hasattr(objs[0], key):
-        raise AttributeError('{0} object has no attribute {1}'.format(type(objs[0]), key))
-    result = sorted(objs, key=attrgetter(key), reverse=reverse)
-    return result
+    pass

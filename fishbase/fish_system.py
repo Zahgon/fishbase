@@ -32,17 +32,7 @@ def get_platform():
         current os: osx
 
     """
-
-    platform = sys.platform
-
-    if platform == 'win32':
-        return 'win'
-    elif platform == 'darwin':
-        return 'osx'
-    elif platform == 'linux' or platform == 'linux2':
-        return 'linux'
-    else:
-        return platform
+    pass
 
 
 # v1.1.9 edit by Hu Jun, #222
@@ -56,7 +46,7 @@ class MyConfigParser(configparser.ConfigParser):
         configparser.ConfigParser.__init__(self, defaults=None)
 
     def optionxform(self, optionstr):
-        return optionstr
+        pass
 
 
 # 读入配置文件，返回根据配置文件内容生成的字典类型变量，减少文件读取次数
@@ -128,32 +118,4 @@ def conf_as_dict(conf_filename, encoding=None, case_sensitive=False):
         ---
 
     """
-    flag = False
-
-    # 检查文件是否存在
-    if not pathlib.Path(conf_filename).is_file():
-        return flag, {}, 'path {} is not a regular file'.format(conf_filename)
-
-    # 判断是否对大小写敏感
-    cf = configparser.ConfigParser() if not case_sensitive else MyConfigParser()
-
-    # 读入 config 文件
-    try:
-        if sys.version > '3':
-            cf.read(conf_filename, encoding=encoding)
-        else:
-            cf.read(conf_filename)
-    except Exception as e:
-        return flag, {}, str(e)
-
-    d = OrderedDict(cf._sections)
-    for k in d:
-        d[k] = OrderedDict(cf._defaults, **d[k])
-        d[k].pop('__name__', None)
-
-    flag = True
-
-    # 计算有多少 key
-    count = len(d.keys())
-
-    return flag, d, count
+    pass

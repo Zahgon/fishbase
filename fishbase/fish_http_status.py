@@ -16,7 +16,7 @@ def is_informational(status):
     :return:
         * result: True or False
     """
-    return 100 <= status <= 199
+    pass
 
 
 def is_success(status):
@@ -28,7 +28,7 @@ def is_success(status):
     :return:
         * result: True or False
     """
-    return 200 <= status <= 299
+    pass
 
 
 def is_redirection(status):
@@ -40,7 +40,7 @@ def is_redirection(status):
     :return:
         * result: True or False
     """
-    return 300 <= status <= 399
+    pass
 
 
 def is_client_error(status):
@@ -52,7 +52,7 @@ def is_client_error(status):
     :return:
         * result: True or False
     """
-    return 400 <= status <= 499
+    pass
 
 
 def is_server_error(status):
@@ -64,7 +64,7 @@ def is_server_error(status):
     :return:
         * result: True or False
     """
-    return 500 <= status <= 599
+    pass
 
 
 # List of HTTP status codes

@@ -19,20 +19,7 @@ from functools import lru_cache
 
 # 2018.12.18
 def sqlite_query(db, sql, params):
-    dir_path = os.path.dirname(os.path.abspath(__file__))
-    
-    conn = sqlite3.connect(os.path.join(dir_path, 'db', db))
-    
-    cursor = conn.cursor()
-    
-    cursor.execute(sql, params)
-    
-    values = cursor.fetchall()
-    
-    cursor.close()
-    conn.close()
-    
-    return values
+    pass
 
 
 # 身份证，身份证号等相关计算；
@@ -111,30 +98,7 @@ class IdCard(object):
             ---
 
         """
-        
-        # 判断长度，如果不是 17 位，直接返回失败
-        if len(id_number_str) != 17:
-            return False, -1
-        
-        id_regex = '[1-9][0-9]{14}([0-9]{2}[0-9X])?'
-        
-        if not re.match(id_regex, id_number_str):
-            return False, -1
-        
-        items = [int(item) for item in id_number_str]
-        
-        # 加权因子表
-        factors = (7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
-        
-        # 计算17位数字各位数字与对应的加权因子的乘积
-        copulas = sum([a * b for a, b in zip(factors, items)])
-        
-        # 校验码表
-        check_codes = ('1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2')
-        
-        checkcode = check_codes[copulas % 11].upper()
-        
-        return True, checkcode
+        pass
     
     # 检查身份证号码是否能通过校验规则
     # ---
@@ -177,21 +141,7 @@ class IdCard(object):
             ---
 
         """
-        if isinstance(id_number, int):
-            id_number = str(id_number)
-        
-        # 调用函数计算身份证前面17位的 checkcode
-        result = IdCard.get_checkcode(id_number[0:17])
-        
-        # 返回第一个 flag 是错误的话，表示身份证格式错误，直接透传返回，第二个为获得的校验码
-        flag = result[0]
-        checkcode = result[1]
-        
-        if not flag:
-            return flag,
-        
-        # 判断校验码是否正确
-        return checkcode == id_number[-1].upper(),
+        pass
     
     # 输入包含省份、城市、地区信息的内容，返回地区编号，也就是身份证编码中的前6位内容
     # ---
@@ -258,31 +208,7 @@ class IdCard(object):
             ---
 
         """
-        values = []
-        
-        if match_type == 'EXACT':
-            values = sqlite_query('fish_data.sqlite',
-                                  'select zone, areanote from cn_idcard where areanote = :area', {"area": area_str})
-        if match_type == 'FUZZY':
-            values = sqlite_query('fish_data.sqlite',
-                                  'select zone, areanote from cn_idcard where areanote like :area',
-                                  {"area": '%' + area_str + '%'})
-        
-        # result_type 结果数量判断处理
-        
-        if result_type == 'LIST':
-            # 如果返回记录多，大于 20 项，只返回前面 20 个结果
-            if len(values) > 20:
-                values = values[0:20]
-            
-            return values
-        
-        if result_type == 'SINGLE_STR':
-            if len(values) == 0:
-                return ''
-            if len(values) > 0:
-                value_str = values[0][0]
-                return value_str
+        pass
     
     # 2019.01.07 create by Hu Jun, add in v1.1.6, github issue #192
     @classmethod
@@ -315,10 +241,7 @@ class IdCard(object):
             ---
 
         """
-        values = sqlite_query('fish_data.sqlite',
-                              'select zone, areanote from cn_idcard where province = :province ',
-                              {"province": province})
-        return values
+        pass
     
     # 2019.01.14 create by Hu Jun, add in v1.1.6, github issue #192
     @classmethod
@@ -347,10 +270,7 @@ class IdCard(object):
         ---
 
         """
-        values = sqlite_query('fish_data.sqlite',
-                              'select distinct(province) from cn_idcard',
-                              {})
-        return values
+        pass
 
     # 2019.07.17 create by Hu Jun, add in v1.1.15, github issue #243
     @classmethod
@@ -379,15 +299,7 @@ class IdCard(object):
         (True, {'province': '130000', 'gender': '男', 'birth_date': '19840731'})
         ---
         """
-        if len(str(id_number)) != 18:
-            return False, {}
-        province = id_number[:2] + '0' * 4
-        gender = '男' if int(id_number[-2]) % 2 == 1 else '女'
-        birth_date = id_number[6:14]
-    
-        return True, {'province': province,
-                      'gender': gender,
-                      'birth_date': birth_date}
+        pass
 
 
 # 银行卡，卡号卡bin等计算；
@@ -458,21 +370,7 @@ class CardBin(object):
             ---
 
         """
-        total = 0
-        even = True
-        
-        for item in card_number_str[-1::-1]:
-            item = int(item)
-            if even:
-                item <<= 1
-            if item > 9:
-                item -= 9
-            total += item
-            even = not even
-        
-        checkcode = (10 - (total % 10)) % 10
-        
-        return str(checkcode)
+        pass
     
     # 检查银行卡校验位是否正确
     # ---
@@ -506,15 +404,7 @@ class CardBin(object):
             ---
 
         """
-        
-        if isinstance(card_number_str, int):
-            card_number_str = str(card_number_str)
-        
-        checkcode = card_number_str[-1]
-        
-        result = CardBin.get_checkcode(card_number_str[0:-1])
-        
-        return checkcode == result
+        pass
     
     # 输入银行名称，返回银行代码
     # ---
@@ -548,11 +438,7 @@ class CardBin(object):
             ---
 
         """
-        values = sqlite_query('fish_data.sqlite',
-                              'select bankcode,bankname from cn_bank where bankname=:bankname',
-                              {"bankname": bankname})
-        
-        return values
+        pass
     
     # 输入银行、借记贷记卡种类，返回有效的卡 bin
     # ---
@@ -589,12 +475,7 @@ class CardBin(object):
             ---
 
         """
-        values = sqlite_query('fish_data.sqlite',
-                              'select bin,bankcode,cardtype,length from cn_cardbin where bankcode=:bank '
-                              'and cardtype=:card_type',
-                              {"bank": bank, "card_type": card_type})
-        
-        return values
+        pass
 
     # 2019.07.17 create by Hu Jun, add in v1.1.15, github issue #243
     @classmethod
@@ -628,18 +509,7 @@ class CardBin(object):
             ---
 
         """
-        # 根据 card_bin 以及卡号长度查询 bank_code 和 card_type
-        # card_bin 的长度从 10 - 3
-        for bin_len in list(range(10, 2, -1)):
-            value = sqlite_query('fish_data.sqlite',
-                                 'select bankcode,cardtype from cn_cardbin where bin=:bin '
-                                 'and length=:length',
-                                 {"bin": card_num[:bin_len], "length": len(card_num)})
-            if value:
-                bank_name = cls.get_bank_name_by_code(value[0][0])
-                return True, {'bank_name': bank_name,
-                              'card_type': value[0][-1]}
-        return False, {}
+        pass
 
     # 2019.07.17 create by Hu Jun, add in v1.1.15, github issue #243
     @classmethod
@@ -671,10 +541,7 @@ class CardBin(object):
             ---
 
         """
-        value = sqlite_query('fish_data.sqlite',
-                             'select bankname from cn_bank where bankcode=:bank_code ',
-                             {"bank_code": bank_code})
-        return value[0][0]
+        pass
 
 
 # v1.4 edit by David Yi, 根据 @jacsonking #292 建议和代码，增加敏感数据掩码类
@@ -711,12 +578,7 @@ class SensitiveMask(object):
         :return:
             * mask_data(string): 身份证号掩码表示
         """
-        # 如果不是字符串，报错误
-        if not isinstance(data, str):
-            raise TypeError
-
-        mask_data = data[:3] + '*' * (len(data) - 6) + data[-3:]
-        return mask_data
+        pass
 
     @staticmethod
     def get_bankcard_number(data):
@@ -727,12 +589,7 @@ class SensitiveMask(object):
         :return:
             * mask_data(string): 银行卡号掩码表示
         """
-        # 如果不是字符串，报错误
-        if not isinstance(data, str):
-            raise TypeError
-
-        mask_data = data[:6] + '*' * (len(data) - 10) + data[-4:]
-        return mask_data
+        pass
 
     @staticmethod
     def get_mobile_number(data):
@@ -743,12 +600,7 @@ class SensitiveMask(object):
         :return:
             * mask_data(string): 手机号掩码表示
         """
-        # 如果不是字符串，报错误
-        if not isinstance(data, str):
-            raise TypeError
-
-        mask_data = data[:3] + '*' * 4 + data[-4:]
-        return mask_data
+        pass
 
     @staticmethod
     def get_email(data):
@@ -759,13 +611,7 @@ class SensitiveMask(object):
         :return:
             * mask_data(string): 邮箱账号掩码表示
         """
-        # 如果不是字符串，报错误
-        if not isinstance(data, str):
-            raise TypeError
-
-        need_mask = data.split('@')[0][1:-1]
-        mask_data = data.replace(need_mask, '*' * len(need_mask))
-        return mask_data
+        pass
 
 
 

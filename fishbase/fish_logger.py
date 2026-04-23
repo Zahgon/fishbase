@@ -60,14 +60,7 @@ class SafeFileHandler(FileHandler):
 
         Always check time
         """
-        try:
-            if self.check_base_filename(record):
-                self.build_base_filename()
-            FileHandler.emit(self, record)
-        except (KeyboardInterrupt, SystemExit):
-            raise
-        except:
-            self.handleError(record)
+        pass
 
     def check_base_filename(self, record):
         """
@@ -76,16 +69,7 @@ class SafeFileHandler(FileHandler):
         record is not used, as we are just comparing times,
         but it is needed so the method signatures are the same
         """
-        time_tuple = time.localtime()
-
-        if self.file_name_format:
-            pass
-
-        if self.suffix_time != time.strftime(self.suffix, time_tuple) or not os.path.exists(
-                self._get_format_filename()):
-            return 1
-        else:
-            return 0
+        pass
 
     def build_base_filename(self):
         """
@@ -93,34 +77,10 @@ class SafeFileHandler(FileHandler):
         old time stamp is removed from filename and
         a new time stamp is append to the filename
         """
-        if self.stream:
-            self.stream.close()
-            self.stream = None
-
-        # remove old suffix
-        # if self.suffix_time != "":
-        #     index = self.baseFilename.find("." + self.suffix_time)
-        #     if index == -1:
-        #         index = self.baseFilename.rfind(".")
-        #     self.baseFilename = self.baseFilename[:index]
-
-        # add new suffix
-        current_time_tuple = time.localtime()
-        self.suffix_time = time.strftime(self.suffix, current_time_tuple)
-        self.baseFilename = self._get_format_filename()
-
-        self.mode = 'a'
-        if not self.delay:
-            self.stream = self._open()
+        pass
 
     def _get_format_filename(self):
-        split_list = self.file_name_format.split('-')
-        name_mapping = {'%log': self.log_suffix,
-                        '%date': self.suffix_time,
-                        '%project_name': self.project_name
-                        }
-        new_file_name = '.'.join([name_mapping.get(i) for i in split_list])
-        return os.path.join(self.file_path, new_file_name)
+        pass
 
 
 # 设置日志记录，按照每天一个文件，记录包括 info 以及以上级别的内容
@@ -207,11 +167,4 @@ def set_log_stdout():
 
         print('log ok')
     """
-    _formatter = logging.Formatter(
-        '%(asctime)s %(levelname)s %(filename)s[ln:%(lineno)d] %(message)s')
-
-    logger.setLevel(logging.INFO)
-    stdout_handler = logging.StreamHandler(sys.stdout)
-    stdout_handler.setFormatter(_formatter)
-
-    logger.addHandler(stdout_handler)
+    pass

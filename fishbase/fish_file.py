@@ -62,19 +62,7 @@ def get_abs_filename_with_sub_path(sub_path, filename):
             ---
             
     """
-
-    try:
-        cur_path = pathlib.Path.cwd()
-        abs_filename = cur_path / pathlib.Path(sub_path) / filename
-        flag = pathlib.Path.is_file(abs_filename)
-
-        # 将 path 对象转换成字符串
-        return flag, str(abs_filename)
-
-    except:
-
-        flag = False
-        return flag, None
+    pass
 
 
 # 判断文件名是否没有输入后缀，没有的话则加上后缀
@@ -124,22 +112,7 @@ def check_sub_path_create(sub_path):
         ---
         
     """
-
-    # 获得当前路径
-    temp_path = pathlib.Path()
-    cur_path = temp_path.resolve()
-
-    # 生成 带有 sub_path_name 的路径
-    path = cur_path / pathlib.Path(sub_path)
-
-    # 判断是否存在带有 sub_path 路径
-    if path.exists():
-        # 返回 True: 路径存在, False: 不需要创建
-        return True, False
-    else:
-        path.mkdir(parents=True)
-        # 返回 False: 路径不存在  True: 路径已经创建
-        return False, True
+    pass
 
 
 # 2019.4.1 v1.1.10 edit by Hu Jun, #226
@@ -167,23 +140,7 @@ def get_file_encoding(file_path):
         ---
 
         """
-    # 判断给定路径是否是一个文件
-    flag = pathlib.Path(file_path).is_file()
-    if not flag:
-        raise RuntimeError('file {}, does not exist'.format(file_path))
-
-    # 读入文件
-    with open(file_path, 'rb') as f:
-        buf = f.read()
-        # 获取文件信息
-        file_info = chardet.detect(buf)
-        
-        encoding = file_info['encoding']
-        if encoding.startswith(('utf-8', 'UTF-8')):
-            file_encoding = encoding
-        else:
-            file_encoding = 'GB2312'
-        return file_encoding
+    pass
 
 
 # v1.0.14 edit by Hu Jun, edit by Jia Chunying, #38
@@ -218,15 +175,7 @@ def find_files(path, exts=None):
         ---
 
         """
-    files_list = []
-    for root, dirs, files in os.walk(path):
-        for name in files:
-            files_list.append(os.path.join(root, name))
-
-    if exts is not None:
-        return [file for file in files_list if pathlib.Path(file).suffix in exts]
-
-    return files_list
+    pass
 
 # 生成使用模块时的下一级路径某文件的完整文件名
 # 2016.5.18 create by David Yi
